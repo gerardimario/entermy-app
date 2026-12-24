@@ -1,7 +1,7 @@
 {
-  "versionCode": 4,
-  "versione": "0.4",
+  "versionCode": 5,
+  "versione": "0.5",
   "apk": "EnterMy.apk",
-  "sha256": "9a6b4fd72ca5918444307a6bf918ede6d1033894eb7936e553ce4e49ee22dacd",
-  "note": "Aggiornamento di prova: dopo l'installazione leggerai versione 0.4."
+  "sha256": "969eb730b3f463ede8eff162997ced5f86468f38ff44d44f482c904d65088c45",
+  "note": "Assistente più rapido e preparato, con istruzioni personalizzabili."
 }
