@@ -1,7 +1,7 @@
 {
-  "versionCode": 5,
-  "versione": "0.5",
+  "versionCode": 6,
+  "versione": "0.6",
   "apk": "EnterMy.apk",
-  "sha256": "969eb730b3f463ede8eff162997ced5f86468f38ff44d44f482c904d65088c45",
-  "note": "Assistente più rapido e preparato, con istruzioni personalizzabili."
+  "sha256": "ffde0f0619b86a6099aa6c42c164e6ac40cd4b46185fb145ef4cf81f1d0d102e",
+  "note": "Accessi separati per clienti, gestori e professionisti."
 }
