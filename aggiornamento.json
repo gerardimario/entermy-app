@@ -1,7 +1,7 @@
 {
-  "versionCode": 3,
-  "versione": "0.3",
+  "versionCode": 4,
+  "versione": "0.4",
   "apk": "EnterMy.apk",
-  "sha256": "3513740cdf88d8027e4cb885b33f122bec97f7fd5e6b34a1c921d3d0b6a94347",
-  "note": "Aggiornamenti automatici attivi."
+  "sha256": "9a6b4fd72ca5918444307a6bf918ede6d1033894eb7936e553ce4e49ee22dacd",
+  "note": "Aggiornamento di prova: dopo l'installazione leggerai versione 0.4."
 }
