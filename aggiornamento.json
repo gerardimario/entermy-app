@@ -1,7 +1,7 @@
 {
-  "versionCode": 8,
-  "versione": "0.8",
+  "versionCode": 9,
+  "versione": "0.9",
   "apk": "EnterMy.apk",
-  "sha256": "58d3c178bf20edfa7e9f834c03a926e4d7d82d7598fdc3030a5359a15d765444",
-  "note": "Collegamento al server: account veri e dati condivisi tra telefoni."
+  "sha256": "0f88cc279ef9b7ed4974fcae91fe260027b98bb932f3b0cfdcf96c9e3cf2d7a5",
+  "note": "Assistente sempre a portata di mano, con guide passo passo."
 }
