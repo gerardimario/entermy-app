@@ -1,7 +1,7 @@
 {
-  "versionCode": 9,
-  "versione": "0.9",
+  "versionCode": 10,
+  "versione": "0.10",
   "apk": "EnterMy.apk",
-  "sha256": "0f88cc279ef9b7ed4974fcae91fe260027b98bb932f3b0cfdcf96c9e3cf2d7a5",
-  "note": "Assistente sempre a portata di mano, con guide passo passo."
+  "sha256": "917e9e01257da179eabba32e53dcfcec38f0856a88c2b8eaf5eb1d6159feb6fc",
+  "note": "Nuova fotocamera per le stanze, mappa e distanze vere delle strutture, avvisi sul telefono anche ad app chiusa."
 }
