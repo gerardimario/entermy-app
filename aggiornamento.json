@@ -1,7 +1,7 @@
 {
-  "versionCode": 6,
-  "versione": "0.6",
+  "versionCode": 7,
+  "versione": "0.7",
   "apk": "EnterMy.apk",
-  "sha256": "ffde0f0619b86a6099aa6c42c164e6ac40cd4b46185fb145ef4cf81f1d0d102e",
-  "note": "Accessi separati per clienti, gestori e professionisti."
+  "sha256": "d67c2675cfcdc9dac7e2c1bd154fc1368e84358f94744d68677b2edde83d0dc0",
+  "note": "Iscrizione professionisti: partita IVA di prova accettata."
 }
