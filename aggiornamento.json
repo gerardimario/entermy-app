@@ -1,7 +1,7 @@
 {
-  "versionCode": 7,
-  "versione": "0.7",
+  "versionCode": 8,
+  "versione": "0.8",
   "apk": "EnterMy.apk",
-  "sha256": "d67c2675cfcdc9dac7e2c1bd154fc1368e84358f94744d68677b2edde83d0dc0",
-  "note": "Iscrizione professionisti: partita IVA di prova accettata."
+  "sha256": "58d3c178bf20edfa7e9f834c03a926e4d7d82d7598fdc3030a5359a15d765444",
+  "note": "Collegamento al server: account veri e dati condivisi tra telefoni."
 }
