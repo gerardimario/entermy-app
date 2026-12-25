@@ -1,7 +1,7 @@
 {
-  "versionCode": 10,
-  "versione": "0.10",
+  "versionCode": 11,
+  "versione": "0.11",
   "apk": "EnterMy.apk",
-  "sha256": "917e9e01257da179eabba32e53dcfcec38f0856a88c2b8eaf5eb1d6159feb6fc",
-  "note": "Nuova fotocamera per le stanze, mappa e distanze vere delle strutture, avvisi sul telefono anche ad app chiusa."
+  "sha256": "5b27740969deeaf49d31e2af16671818118a41e56e52f4fd3f4a529a6c2c7545",
+  "note": "Password dimenticata: ora puoi sceglierne una nuova dall'app. Nuovo tasto per vedere la password che scrivi."
 }

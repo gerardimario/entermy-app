@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versione": "0.12",
+  "versionCode": 13,
+  "versione": "0.13",
   "apk": "EnterMy-Admin.dat",
   "cifrato": true,
-  "sha256": "f63b4cc2c15ad5f7d71e2fb7d4cbf6f0e9bff7497ae4083099091808229bd634",
+  "sha256": "5035bb34854b4de14facc26eac36d4fea3b2044feb5c48b0cd16009ebf3c3ea5",
   "note": "Prova dell'aggiornamento automatico di EnterMy Admin."
 }
