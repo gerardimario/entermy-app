@@ -1,7 +1,7 @@
 {
-  "versionCode": 11,
-  "versione": "0.11",
+  "versionCode": 12,
+  "versione": "0.12",
   "apk": "EnterMy.apk",
-  "sha256": "5b27740969deeaf49d31e2af16671818118a41e56e52f4fd3f4a529a6c2c7545",
-  "note": "Password dimenticata: ora puoi sceglierne una nuova dall'app. Nuovo tasto per vedere la password che scrivi."
+  "sha256": "7162a2b3b8c23876463b7ecacc4a200590706a16d7e69f6df610d3d7b0bb487d",
+  "note": "Ora puoi entrare con l'impronta o con la password: attivala dalla schermata iniziale o dal tuo account."
 }
