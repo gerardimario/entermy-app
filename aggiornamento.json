@@ -1,7 +1,7 @@
 {
-  "versionCode": 12,
-  "versione": "0.12",
+  "versionCode": 13,
+  "versione": "0.13",
   "apk": "EnterMy.apk",
-  "sha256": "7162a2b3b8c23876463b7ecacc4a200590706a16d7e69f6df610d3d7b0bb487d",
-  "note": "Ora puoi entrare con l'impronta o con la password: attivala dalla schermata iniziale o dal tuo account."
+  "sha256": "e85514a96697828b783961f29d7d80d7ce657fb3971554da6143030f199a86ec",
+  "note": "Per iscriverti e per cambiare password ora basta il codice ricevuto via email. Corretta la guida passo passo."
 }
