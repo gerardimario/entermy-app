@@ -1,7 +1,7 @@
 {
-  "versionCode": 13,
-  "versione": "0.13",
+  "versionCode": 14,
+  "versione": "0.14",
   "apk": "EnterMy.apk",
-  "sha256": "e85514a96697828b783961f29d7d80d7ce657fb3971554da6143030f199a86ec",
-  "note": "Per iscriverti e per cambiare password ora basta il codice ricevuto via email. Corretta la guida passo passo."
+  "sha256": "4c216be0a06e77dd464543174360d2b4f7d2dead57ad4372d1f5459bab2cbeee",
+  "note": "Nuovi mestieri (elettricista, idraulico e altri) e pulsante per chiedere un preventivo a un professionista."
 }
