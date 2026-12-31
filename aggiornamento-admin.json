@@ -1,8 +1,8 @@
 {
-  "versionCode": 14,
-  "versione": "0.14",
+  "versionCode": 15,
+  "versione": "0.15",
   "apk": "EnterMy-Admin.dat",
   "cifrato": true,
-  "sha256": "59795882929267ee6124b3e0e6d7a46d47eda6a131d5617a458931404c74ded7",
-  "note": "Conferma dell'email e cambio password con codice. Corretta la guida passo passo."
+  "sha256": "6a77b8bcb2d86eccb26443d2edd8db83afd5563c68a1cc4f27b49305a31a812d",
+  "note": "Via tutti gli esempi: Admin mostra solo dati davvero registrati."
 }

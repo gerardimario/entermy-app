@@ -1,7 +1,7 @@
 {
-  "versionCode": 14,
-  "versione": "0.14",
+  "versionCode": 15,
+  "versione": "0.15",
   "apk": "EnterMy.apk",
-  "sha256": "4c216be0a06e77dd464543174360d2b4f7d2dead57ad4372d1f5459bab2cbeee",
-  "note": "Nuovi mestieri (elettricista, idraulico e altri) e pulsante per chiedere un preventivo a un professionista."
+  "sha256": "82195991caba468362bc4e643987db7db8b3452fe44e2cdde1fcb4e797de8c9b",
+  "note": "Via tutti gli esempi: solo strutture, annunci e dati davvero registrati. Pagamento, firma e accesso ora dicono come funzionano davvero oggi."
 }
