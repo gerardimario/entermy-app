@@ -1,7 +1,7 @@
 {
-  "versionCode": 16,
-  "versione": "0.16",
+  "versionCode": 17,
+  "versione": "0.17",
   "apk": "EnterMy.apk",
-  "sha256": "952b3731e69f2dc5d5cd16201d8b7ac5e886d98c54ca3113c314624c4f0f42f2",
-  "note": "Nuova grafica, documenti compilati e firmati nell’app, recesso in 14 giorni, mercatini, polizza, kit e pacchetti visibili in attesa di attivazione."
+  "sha256": "ed50f960f29f8f3fb03bf8552a814640a20d73de84e5f18f0805179284becfc5",
+  "note": "Sopralluogo con il video: filma il locale, vedi cosa manca e chiedi i preventivi ai professionisti giusti. Canoni con stato pagato o da pagare. Pagamenti con carta e firma con codice pronti da attivare."
 }
