@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versione": "0.17",
+  "versionCode": 18,
+  "versione": "0.18",
   "apk": "EnterMy-Admin.dat",
   "cifrato": true,
-  "sha256": "ecdb058af92ac8ab65cb4c1ed1c87ef7ea1e845a69b9cb5cd8b9619aaeb03153",
-  "note": "Sopralluogo con il video: filma il locale, vedi cosa manca e chiedi i preventivi ai professionisti giusti. Canoni con stato pagato o da pagare. Pagamenti con carta e firma con codice pronti da attivare."
+  "sha256": "d124cc7ccecef33f3854024b52e69900c9c6c56dfd948d343ff30ffb299ea6e9",
+  "note": "Nuova grafica: uno storage in 3D da toccare. Cancello, serrande che si alzano con il dito, lucchetto, camion e la struttura vista dall’alto."
 }
