@@ -1,8 +1,8 @@
 {
-  "versionCode": 15,
-  "versione": "0.15",
+  "versionCode": 16,
+  "versione": "0.16",
   "apk": "EnterMy-Admin.dat",
   "cifrato": true,
-  "sha256": "6a77b8bcb2d86eccb26443d2edd8db83afd5563c68a1cc4f27b49305a31a812d",
-  "note": "Via tutti gli esempi: Admin mostra solo dati davvero registrati."
+  "sha256": "4e1214c35706195f36277d582b3ad8ad63b56fa60de611d6fa7142a1bcd25097",
+  "note": "Nuova grafica, accordi da firmare per GHSH, canone del gestore per box e commissione al 6%."
 }

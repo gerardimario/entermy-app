@@ -1,7 +1,7 @@
 {
-  "versionCode": 15,
-  "versione": "0.15",
+  "versionCode": 16,
+  "versione": "0.16",
   "apk": "EnterMy.apk",
-  "sha256": "82195991caba468362bc4e643987db7db8b3452fe44e2cdde1fcb4e797de8c9b",
-  "note": "Via tutti gli esempi: solo strutture, annunci e dati davvero registrati. Pagamento, firma e accesso ora dicono come funzionano davvero oggi."
+  "sha256": "952b3731e69f2dc5d5cd16201d8b7ac5e886d98c54ca3113c314624c4f0f42f2",
+  "note": "Nuova grafica, documenti compilati e firmati nell’app, recesso in 14 giorni, mercatini, polizza, kit e pacchetti visibili in attesa di attivazione."
 }
