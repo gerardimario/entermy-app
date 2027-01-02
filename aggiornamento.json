@@ -1,7 +1,7 @@
 {
-  "versionCode": 18,
-  "versione": "0.18",
+  "versionCode": 19,
+  "versione": "0.19",
   "apk": "EnterMy.apk",
-  "sha256": "58245401507e70178caeea833df838df528428eab7ebb4101f4f1f426f33249b",
-  "note": "Nuova grafica: uno storage in 3D da toccare. Cancello, serrande che si alzano con il dito, lucchetto, camion e la struttura vista dall’alto."
+  "sha256": "4936ca92da0b7527367af4903c80977acbe1afba240d97ac14b28dd046b38abb",
+  "note": "Tanti mestieri nuovi divisi per bisogno, sicurezza compresa. Se il tuo non c’è, lo scrivi tu. Nuova pagina sulle assicurazioni, in preparazione."
 }

@@ -6,7 +6,7 @@ window.DEMO = (() => {
   const CHI = { cliente:['00000000-0000-4000-8000-000000000001', 'anna.neri@esempio.it', 'Anna Neri'], gestore:['00000000-0000-4000-8000-000000000002', 'bruno.verdi@esempio.it', 'Bruno Verdi'], pro:['00000000-0000-4000-8000-000000000003', 'trasporti@esempio.it', 'Trasporti Gran Sasso'] }, SU = 'https://pscpiboeyicrtftncwgh.supabase.co';
   const LUOGHI = { teramo:[42.6589, 13.7039], giulianova:[42.7522, 13.9567], pescara:[42.4618, 14.2161], "l'aquila":[42.3498, 13.3995], 'roseto degli abruzzi':[42.6742, 14.0147], 'alba adriatica':[42.8303, 13.9264] };
   const vera = window.fetch.bind(window), base = new URL('.', location.href).href; let giri = 0, ruolo = '';
-  const pronto = (async () => { const [{ PGlite }, { pgcrypto }, dati] = await Promise.all([import(base + 'pg/index.js'), import(base + 'pg/contrib/pgcrypto.js'), vera('dati.tar.gz').then(r => r.blob())]); return PGlite.create({ loadDataDir:dati, extensions:{ pgcrypto } }); })();
+  const pronto = (async () => { const [{ PGlite }, { pgcrypto }, dati] = await Promise.all([import(base + 'pg/index.js'), import(base + 'pg/contrib/pgcrypto.js'), vera('dati.tar.gz').then(r => r.blob())]); const db = await PGlite.create({ loadDataDir:dati, extensions:{ pgcrypto } }); await db.exec("-- Mestieri: elenco completo, proposta di un mestiere nuovo da parte del professionista, approvazione dell'amministratore.\ndo $$ declare f text; g text; begin\n  f := pg_get_functiondef('app.applica(text,text,jsonb,boolean)'::regprocedure);\n  if position('''mestiere''' in f) > 0 then return; end if;\n  g := replace(f, $x$'createdAt', coalesce(o->'createdAt', to_jsonb(app.ora())), 'updatedAt', app.ora());\n      insert into app.professionisti$x$, $x$'createdAt', coalesce(o->'createdAt', to_jsonb(app.ora())), 'updatedAt', app.ora()) || case when length(trim(coalesce(p->>'altro',''))) > 2 then jsonb_build_object('altro', left(trim(p->>'altro'), 40)) else '{}'::jsonb end;\n      insert into app.professionisti$x$);\n  if g = f then raise exception 'primo punto non trovato'; end if; f := g;\n  g := replace(f, $x$    elsif adm and o is not null and p->>'stato' in ('attivo','sospeso','in_verifica') then update app.professionisti$x$, $x$    elsif adm and o is not null and p ? 'mestiere' then\n      t := p->>'mestiere';\n      if t <> '' and not exists (select 1 from app.config cfz, jsonb_array_elements(cfz.dati->'categorie') vz where cfz.id = 'parametri' and vz.value->>'k' = t) then perform app.no('Mestiere non trovato.'); end if;\n      update app.professionisti set dati = (dati - 'altro') || case when t = '' or (dati->'categorie') ? t then '{}'::jsonb else jsonb_build_object('categorie', (dati->'categorie') || to_jsonb(t)) end, aggiornato = now() where id = i;\n    elsif adm and o is not null and p->>'stato' in ('attivo','sospeso','in_verifica') then update app.professionisti$x$);\n  if g = f then raise exception 'secondo punto non trovato'; end if; execute g;\nend $$;\nrevoke all on function app.applica(text,text,jsonb,boolean) from public, anon, authenticated;\n-- La muratura passa da un'impresa edile: la voce singola resta spenta. Le voci gia' presenti tengono la loro chiave.\nupdate app.config set aggiornato = now(), dati = jsonb_set(dati, '{categorie}', (\n  select jsonb_agg(case x->>'k' when 'muratore' then x || '{\"on\":false}' when 'ristrutturazione' then x || '{\"l\":\"Impresa di ristrutturazione\"}' when 'serramenti' then x || '{\"l\":\"Serramentista: porte e finestre\"}' else x end order by n) from jsonb_array_elements(dati->'categorie') with ordinality z(x, n))\n  || (select coalesce(jsonb_agg(v), '[]') from jsonb_array_elements('[{\"k\":\"scaffali\",\"l\":\"Scaffalature e pareti dei box\",\"on\":true},{\"k\":\"allarmi\",\"l\":\"Allarmi, telecamere e accessi\",\"on\":true},{\"k\":\"impermeabile\",\"l\":\"Umidità e impermeabilizzazione\",\"on\":true},{\"k\":\"serramenti\",\"l\":\"Serramentista: porte e finestre\",\"on\":true},{\"k\":\"imballaggio\",\"l\":\"Imballaggio e materiali\",\"on\":true},{\"k\":\"montaggio\",\"l\":\"Smontaggio e rimontaggio mobili\",\"on\":true},{\"k\":\"edile\",\"l\":\"Impresa edile, muratura compresa\",\"on\":true},{\"k\":\"piastrellista\",\"l\":\"Piastrellista\",\"on\":true},{\"k\":\"cartongessista\",\"l\":\"Cartongessista\",\"on\":true},{\"k\":\"serrande\",\"l\":\"Serrande e portoni da garage\",\"on\":true},{\"k\":\"geometra\",\"l\":\"Geometra o ingegnere\",\"on\":true},{\"k\":\"sicurezza\",\"l\":\"Ditta specializzata in sicurezza\",\"on\":true},{\"k\":\"vigilanza\",\"l\":\"Istituto di vigilanza\",\"on\":true},{\"k\":\"blindate\",\"l\":\"Porte blindate e casseforti\",\"on\":true},{\"k\":\"assicurazioni\",\"l\":\"Agente o broker assicurativo\",\"on\":true}]'::jsonb) v\n      where not exists (select 1 from jsonb_array_elements(dati->'categorie') x where x->>'k' = v->>'k')))\nwhere id = 'parametri';\n"); return db; })();
   pronto.catch((e) => console.error(e));
   const chiama = async (sql, a, uid, fresco) => { const db = await pronto; return db.transaction(async (t) => { if (fresco) await t.exec("select set_config('request.jwt.claims',jsonb_build_object('amr',jsonb_build_array(jsonb_build_object('method','password','timestamp',extract(epoch from now())::bigint)))::text,true)"); await t.query("select set_config('request.jwt.claim.sub',$1,true)", [uid]); await t.exec('set local role authenticated'); return (await t.query(sql, a)).rows[0].r; }); };
   const J = (o, s) => new Response(JSON.stringify(o === undefined ? null : o), { status:s || 200, headers:{ 'content-type':'application/json' } }), j = JSON.stringify, testo = (o, flusso) => { const t = j({ candidates:[{ content:{ parts:[{ text:j(o) }] } }] }); return flusso ? new Response('data: ' + t + '\n\n', { headers:{ 'content-type':'text/event-stream', 'x-modello':'esempio' } }) : new Response(t, { headers:{ 'content-type':'application/json' } }); };
@@ -34,7 +34,7 @@ window.DEMO = (() => {
 </script>
 <script>
 window.__noPhone = true;
-window.__APP = 'pubblica'; window.__WEB = '0.18';
+window.__APP = 'pubblica'; window.__WEB = '0.19';
 /* ---------- collegamento alle AI: Claude (Anthropic) e Gemini (Google) ---------- */
 window.EnterMyAI = (() => {
   const P = {
@@ -532,6 +532,7 @@ p{margin:0}
 .tip{display:flex;flex-direction:column;gap:2px;background:var(--surface);border-radius:14px;padding:10px 12px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .catb{border:2px solid var(--track);background:var(--surface);border-radius:14px;min-height:48px;padding:8px 10px;font-weight:700;font-size:14px;color:var(--ink)}
+.catb{hyphens:auto;hyphenate-limit-chars:15 5 5;overflow-wrap:anywhere;min-width:0}.gruppo{font-size:16px;line-height:21px;margin:10px 0 0}
 .catb.on{border-color:var(--primary);background:var(--primary-tint);color:var(--primary-strong)}
 .bell{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:14px;background:var(--surface)}
 .bell .cnt{position:absolute;top:4px;right:3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#C2410C;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}
@@ -760,6 +761,9 @@ const DEF_CFG = {
 const SVC_ALL = {}; SVC_BASE.forEach(([k,l]) => { SVC_ALL[k] = l; });
 let SERVIZI = {};
 const PRO_CAT = { tecnico:'Pratiche edilizie e SCIA', antincendio:'Prevenzione incendi', commercialista:'Commercialista', legale:'Consulenza legale e contratti' };
+/* Gruppi di mestieri: chi non e' in elenco (aggiunto da Admin) finisce in "Altri mestieri". */
+const GRUPPI = [['Traslocare e svuotare','trasloco sgombero imballaggio montaggio pulizia vendita_usato'],['Sistemare la casa','ristrutturazione edile imbianchino piastrellista cartongessista elettricista idraulico clima serramenti falegname fabbro muratore'],['Creare uno storage','scaffali serrande impermeabile antincendio geometra tecnico'],['Proteggere','sicurezza vigilanza allarmi blindate assicurazioni'],['Seguire le pratiche','avvocato notaio commercialista legale successione agenzia']].map(([t, k]) => [t, k.split(' ')]);
+const perGruppo = (o) => { const noti = new Set(GRUPPI.flatMap(g => g[1])); return GRUPPI.map(([t, ks]) => [t, ks.filter(k => o[k]).map(k => [k, o[k]])]).concat([['Altri mestieri', Object.entries(o).filter(([k]) => !noti.has(k))]]).filter(g => g[1].length); };
 const svcL = (k) => SVC_ALL[k] || k;
 const CATALOG = [
   ['Divano 3 posti',210,90,85,'pesante',false,true],
@@ -1107,7 +1111,7 @@ function vPiano(){
   const s = S.triage.summary; const res = packAll(); const rec = recommended(); const cur = chosen();
   if (!cur) return `${back('stima')}${steps(3,'Simulazione nel box')}<div class="empty"><b>Nessun oggetto da sistemare</b><span class="small muted">Torna alla stima e aggiungi le tue cose.</span><button type="button" class="btn btn-primary" data-act="go" data-v="stima">Vai alla stima</button></div>`;
   const sugg = (s && Array.isArray(s.servizi) ? s.servizi : []).filter(k => SERVIZI[k]);
-  const ordered = sugg.concat(Object.keys(SERVIZI).filter(k => !sugg.includes(k)));
+  const ordered = [...new Set(sugg.concat(S.services.filter(k => SERVIZI[k]), ['trasloco','sgombero','imballaggio','montaggio','pulizia','vendita_usato'].filter(k => SERVIZI[k])))];
   const sizes = res.map(r => { const ok = !r.unplaced.length; const on = r.spec.m2 === cur.spec.m2; return `<button type="button" class="sz${on?' on':''}" data-act="size" data-v="${r.spec.m2}" aria-pressed="${on}"><b>${num(r.spec.m2)} m²</b><span>${ok ? Math.round(r.fill*100) + '% pieno' : 'non entra'}</span>${rec && rec.spec.m2 === r.spec.m2 && ok ? '<i>consigliato</i>' : ''}</button>`; }).join('');
   const pl = cur.placed;
   const heavy = [...new Set(pl.filter(p => p.u.peso === 'pesante').map(p => p.u.nome))];
@@ -1149,7 +1153,7 @@ function vPiano(){
   <button type="button" class="card" data-act="casa" style="border:0;text-align:left"><b>${s && s.nuova_casa ? 'La tua nuova casa' : 'Ti serve anche una nuova casa?'}</b><span class="small muted">${s && s.nuova_casa ? esc(casaText(s.nuova_casa)) + ': vedi gli annunci adatti.' : 'Casa, ufficio, negozio o garage: annunci, visite e contratto.'}</span></button>
   <div class="card"><h2>Servizi che ti possono servire</h2>
     ${ordered.map(k => { const on = S.services.includes(k); return `<div class="row"><span><b style="font-size:14px">${esc(SERVIZI[k])}</b>${sugg.includes(k)?'<br><span class="small muted">Consigliato dal triage</span>':''}</span><button type="button" class="btn btn-sm ${on?'btn-primary':'btn-secondary'}" data-act="svc" data-v="${k}" aria-pressed="${on}">${on?'Aggiunto':'Aggiungi'}</button></div>`; }).join('')}
-    <p class="small muted">I professionisti in zona ti mandano i preventivi dopo la prenotazione.</p>
+    <p class="small muted">I professionisti in zona ti mandano i preventivi dopo la prenotazione.</p><button type="button" class="btn btn-sm btn-secondary" data-act="go" data-v="chiedi-pro">Cerca un altro mestiere</button>
   </div>
   <button type="button" class="btn btn-primary btn-main" data-act="go" data-v="box">Trova un box da ${num(cur.spec.m2)} m²</button>`;
 }
@@ -1536,12 +1540,22 @@ function rBadge(r){
 function vChiediPro(){
   const s = Object.assign({}, S.triage.scheda || {}, S.triage.summary || {}), R = S.rp || (S.rp = { cat:'', zona:String(s.citta || '').trim(), descr:'', quando:'' }), tutti = Object.assign({}, SERVIZI, PRO_CAT);
   return `${back('servizi')}${banda('Chiedi un professionista','lavoro','#FFC640')}
-  <div class="card"><label class="field" for="rp-cat">Di chi hai bisogno?<select id="rp-cat"><option value="">Scegli</option>${Object.entries(tutti).map(([k, l]) => `<option value="${esc(k)}"${R.cat === k ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+  <div class="card"><label class="field" for="rp-cat">Di chi hai bisogno?<select id="rp-cat"><option value="">Scegli</option>${perGruppo(tutti).map(([t, v]) => `<optgroup label="${esc(t)}">${v.map(([k, l]) => `<option value="${esc(k)}"${R.cat === k ? ' selected' : ''}>${esc(l)}</option>`).join('')}</optgroup>`).join('')}</select></label>
     <label class="field" for="rp-zona">Città<input id="rp-zona" value="${esc(R.zona)}" placeholder="Es. Teramo" maxlength="40"></label>
     <label class="field" for="rp-descr">Che lavoro serve?<textarea id="rp-descr" rows="4" maxlength="300" placeholder="Es. Aggiungere due prese e una luce in garage">${esc(R.descr)}</textarea></label>
     <label class="field" for="rp-quando">Quando? (facoltativo)<input id="rp-quando" value="${esc(R.quando)}" placeholder="Es. entro fine mese" maxlength="40"></label>
     ${R.err ? `<div class="note n-alert">${esc(R.err)}</div>` : ''}<p class="small muted">Non scrivere telefono o indirizzo: la richiesta la leggono i professionisti di quel mestiere. Se in zona non c’è ancora nessuno, resta aperta.</p></div>
   <button type="button" class="btn btn-primary btn-main" data-act="rpinvia">Chiedi un preventivo</button>`;
+}
+/* Assicurazioni: servizio in preparazione. Quando parte, il link va al posto della nota gialla. */
+function vAssicura(){
+  return `${back('servizi')}${banda('Faremo anche le assicurazioni','sicuro','#FFD263')}
+  <p>Stiamo preparando un servizio per trovare la copertura adatta partendo da EnterMy.</p>
+  <div class="card"><b>Per chi deposita</b><span class="small muted">Mobili, scatoloni e ricordi: una copertura per quello che lasci nel box.</span></div>
+  <div class="card"><b>Per chi ha uno spazio</b><span class="small muted">Il locale e la responsabilità verso i clienti che lo usano.</span></div>
+  <div class="card"><b>Per chi lavora</b><span class="small muted">I danni che possono capitare durante un trasloco o un lavoro in casa.</span></div>
+  <div class="note n-sun"><b>Servizio in preparazione.</b> Oggi EnterMy non vende e non propone polizze. Quando partirà, le coperture saranno di compagnie e intermediari autorizzati.</div>
+  ${SERVIZI.assicurazioni ? '<button type="button" class="btn btn-secondary" data-act="chiediass">Chiedi a un agente o broker iscritto</button>' : ''}`;
 }
 function vServizi(){
   const rs = myRich();
@@ -1557,6 +1571,7 @@ function vServizi(){
     else if (r.stato === 'pagato') { const q = prev[r.scelto] || {}; body = `<span class="small muted">Lavoro concluso con ${esc(q.nome||'')}${r.voto?` · voto ${r.voto} su 5`:''}.</span>`; }
     return `<div class="card"><div class="row"><b>${esc(r.categoria === 'pacchetto' ? r.pacchettoNome : svcL(r.categoria))}</b>${rBadge(r)}</div><span class="small muted">${esc(r.zona||'')}${r.volume ? ' · ' + num(r.volume) + ' m³' : ''}${r.quando?' · '+esc(r.quando):''}</span>${body}</div>`;
   }).join('') : `<div class="empty">${fig3('lavoro','grande')}<b>Nessun servizio richiesto</b><span class="small muted">Elettricista, idraulico, trasloco, pulizia: chiedi un preventivo, anche senza prenotare un box.</span><button type="button" class="btn btn-secondary" data-act="go" data-v="piano">Apri il piano</button></div>`}
+  <button type="button" class="card" data-act="go" data-v="assicurazioni" style="border:0;text-align:left"><b>Assicurazioni</b><span class="small muted">In preparazione: coperture per chi deposita, chi ha uno spazio e chi lavora.</span></button>
   <button type="button" class="card" data-act="go" data-v="successione" style="border:0;text-align:left"><b>Pratiche di successione</b><span class="small muted">Cosa serve, entro quando, e chi può seguirle per te.</span></button>
   <button type="button" class="card" data-act="casa" style="border:0;text-align:left"><b>Nuova casa, ufficio o garage</b><span class="small muted">Annunci, visite, avvocati e notai per il contratto.</span></button>
   <p class="small muted">I pagamenti sono diretti tra te e il professionista.</p><div class="card">${presto('protetto','Pagamento protetto','I soldi arrivano al professionista solo quando confermi il lavoro')}</div>`;
@@ -1747,7 +1762,7 @@ const normZ = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[̀
 const zoneMatch = (zona, pro) => { const z = normZ(zona); if (!z) return false; return (pro.zone || []).some(c => { const n = normZ(c); return n && (z.includes(n) || n.includes(z)); }); };
 const proMatch = (r, pro) => (r.categoria === 'pacchetto' ? (r.include || []).every(k => (pro.categorie || []).includes(k)) : (pro.categorie || []).includes(r.categoria)) && zoneMatch(r.zona, pro);
 function proRating(key){ const px = S.pros.find(p => p.id === key); if (px && px.votoN !== undefined) return { n:Number(px.votoN), avg:Number(px.voto) }; const vs = S.rich.filter(r => r.stato === 'pagato' && r.voto && (r.preventivi || [])[r.scelto] && r.preventivi[r.scelto].proKey === key).map(r => Number(r.voto)); return { n:vs.length, avg: vs.length ? vs.reduce((a,b) => a + b, 0) / vs.length : 0 }; }
-const pfFrom = (p) => ({ step:1, nome:(p && p.nome) || '', piva:(p && p.piva) || '', tel:(p && p.tel) || '', descr:(p && p.descr) || '', categorie:(p && p.categorie || []).slice(), zone:(p && p.zone || []).slice(), raggio:String((p && p.raggio) || 25), nuovaZona:'' });
+const pfFrom = (p) => ({ step:1, nome:(p && p.nome) || '', piva:(p && p.piva) || '', tel:(p && p.tel) || '', descr:(p && p.descr) || '', categorie:(p && p.categorie || []).slice(), zone:(p && p.zone || []).slice(), raggio:String((p && p.raggio) || 25), altro:(p && p.altro) || '', nuovaZona:'' });
 const PRO_STATO = { in_verifica:['In verifica','b-attesa'], attivo:['Attivo','b-libero'], sospeso:['Sospeso','b-bloccato'] };
 const proBadge = (p) => { const x = PRO_STATO[p.stato] || [p.stato,'b-attesa']; return `<span class="badge ${x[1]}">${esc(x[0])}</span>`; };
 function vPIscr(){
@@ -1761,16 +1776,16 @@ function vPIscr(){
     <label class="field" for="pf-tel">Telefono<input id="pf-tel" inputmode="tel" value="${esc(f.tel)}" placeholder="Visibile al cliente solo dopo l'accettazione" autocomplete="tel"></label>
     <label class="field" for="pf-descr">Presentati in breve<textarea id="pf-descr" rows="3" placeholder="Es. 15 anni di traslochi in provincia, 2 furgoni con sponda">${esc(f.descr)}</textarea></label></div>`;
   else if (n === 2) body = `<div class="card"><h2>Che servizi offri?</h2><p class="small muted">Ricevi solo le richieste di queste categorie.</p>
-    <div class="grid2">${Object.entries(SERVIZI).map(([k,l]) => `<button type="button" class="catb${f.categorie.includes(k) ? ' on' : ''}" data-act="pfcat" data-v="${k}" aria-pressed="${f.categorie.includes(k)}">${esc(l)}</button>`).join('')}</div><h2>Per chi apre uno spazio</h2><p class="small muted">Tecnici e consulenti per le pratiche di chi apre un self storage o pubblica il proprio spazio.</p>
-    <div class="grid2">${Object.entries(PRO_CAT).map(([k,l]) => `<button type="button" class="catb${f.categorie.includes(k) ? ' on' : ''}" data-act="pfcat" data-v="${k}" aria-pressed="${f.categorie.includes(k)}">${esc(l)}</button>`).join('')}</div></div>`;
+    ${f.categorie.length ? `<p class="small" aria-live="polite"><b>Scelti: ${f.categorie.length} su 8</b></p>` : ''}${perGruppo(Object.assign({}, SERVIZI, PRO_CAT)).map(([t, v]) => `<h3 class="gruppo">${esc(t)}</h3><div class="grid2">${v.map(([k, l]) => `<button type="button" class="catb${f.categorie.includes(k) ? ' on' : ''}" data-act="pfcat" data-v="${esc(k)}" aria-pressed="${f.categorie.includes(k)}">${esc(l)}</button>`).join('')}</div>`).join('')}</div>
+    <div class="card"><h2>Il mio mestiere non c’è</h2><label class="field" for="pf-altro">Scrivi che lavoro fai<input id="pf-altro" value="${esc(f.altro)}" placeholder="Es. Parquettista" maxlength="40"></label><p class="small muted">Lo controlliamo noi: appena approvato entra nell’elenco e ricevi le richieste. Per i lavori di muratura scegli “Impresa edile”.</p></div>`;
   else if (n === 3) { const all = [...new Set(CITTA.concat(f.zone))]; body = `<div class="card"><h2>Dove lavori?</h2><p class="small muted">Scegli i comuni in cui ti sposti: le richieste arrivano da qui.</p>
     <div class="chips">${all.map(c => `<button type="button" class="quick" style="${f.zone.includes(c) ? 'background:var(--primary-tint)' : ''}" data-act="pfzona" data-v="${esc(c)}" aria-pressed="${f.zone.includes(c)}">${esc(c)}</button>`).join('')}</div>
     <div class="row" style="align-items:flex-end"><label class="field" for="pf-nuovaZona" style="flex:1">Altro comune<input id="pf-nuovaZona" value="${esc(f.nuovaZona)}" placeholder="Es. Nereto"></label><button type="button" class="btn btn-sm btn-secondary" data-act="pfzadd">Aggiungi</button></div>
     <label class="field" for="pf-raggio">Ti sposti anche nei dintorni fino a<select id="pf-raggio">${['0','10','25','50'].map(k => `<option value="${k}"${f.raggio === k ? ' selected' : ''}>${k === '0' ? 'Solo i comuni scelti' : k + ' km'}</option>`).join('')}</select></label></div>`; }
   else body = `<div class="card"><h2>Controlla e invia</h2>
     <div class="kv"><span>Attività</span><span>${esc(f.nome)}</span></div><div class="kv"><span>Partita IVA</span><span>${esc(f.piva)}</span></div>${f.tel ? `<div class="kv"><span>Telefono</span><span>${esc(f.tel)}</span></div>` : ''}
-    <div class="kv"><span>Servizi</span><span>${esc(f.categorie.map(svcL).join(', '))}</span></div><div class="kv"><span>Zone</span><span>${esc(f.zone.join(', '))}${f.raggio !== '0' ? ' e ' + f.raggio + ' km intorno' : ''}</span></div></div>
-    <div class="note n-blue">Verifichiamo partita IVA e iscrizione alla Camera di commercio. Documenti richiesti per ogni categoria (es. polizza RC, iscrizione all'albo gestori ambientali per lo sgombero): da definire.</div>`;
+    <div class="kv"><span>Servizi</span><span>${esc(f.categorie.map(svcL).concat(f.altro.trim() ? [f.altro.trim() + ' (da approvare)'] : []).join(', '))}</span></div><div class="kv"><span>Zone</span><span>${esc(f.zone.join(', '))}${f.raggio !== '0' ? ' e ' + f.raggio + ' km intorno' : ''}</span></div></div>
+    <div class="note n-blue">Verifichiamo partita IVA e iscrizione alla Camera di commercio. Per alcuni mestieri servono anche titoli precisi: licenza del prefetto per la vigilanza, iscrizione al registro IVASS per agenti e broker, albo gestori ambientali per lo sgombero.</div>`;
   return `${back(S.role === 'cliente' ? 'diventa-pro' : myPro() ? 'p-profilo' : 'p-rich')}<h1>${myPro() ? 'Modifica il profilo' : 'Diventa professionista'}</h1>
   <div class="steps"><span class="small muted" style="font-weight:600">Passo ${n} di 4</span><div class="bar">${bar}</div></div>${body}
   <div class="row">${n > 1 ? `<button type="button" class="btn btn-secondary" style="flex:1" data-act="pfstep" data-v="${n - 1}">Indietro</button>` : ''}${n < 4 ? `<button type="button" class="btn btn-primary" style="flex:2" data-act="pfstep" data-v="${n + 1}">Avanti</button>` : `<button type="button" class="btn btn-primary" style="flex:2" data-act="pfsend">Invia il profilo</button>`}</div>`;
@@ -1778,15 +1793,16 @@ function vPIscr(){
 function pfValid(step){
   const f = S.pf;
   if (step >= 2) { if (!f.nome.trim()) return 'Scrivi il nome della tua attività.'; if (!pivaOK(f.piva)) return 'La partita IVA deve avere 11 cifre.'; }
-  if (step >= 3 && !f.categorie.length) return 'Scegli almeno un servizio.';
+  if (step >= 3 && f.altro.trim() && f.altro.trim().length < 3) return 'Scrivi il mestiere per intero.'; if (step >= 3 && !f.categorie.length && !f.altro.trim()) return 'Scegli almeno un mestiere o scrivi il tuo.';
   if (step >= 4 && !f.zone.length) return 'Scegli almeno un comune.';
   return '';
 }
 async function sendPro(){
   const f = S.pf; const err = pfValid(4); if (err) { toast(err); return; }
   const ex = myPro(); const same = ex && ex.piva === f.piva.trim();
-  await write('professionisti/' + S.uid, { nome:f.nome.trim().slice(0,60), piva:f.piva.trim(), tel:f.tel.trim().slice(0,20), descr:f.descr.trim().slice(0,300), categorie:f.categorie.slice(0,8), zone:f.zone.slice(0,20), raggio:Number(f.raggio) || 0, stato: same && ex.stato === 'attivo' ? 'attivo' : 'in_verifica', createdAt:(ex && ex.createdAt) || Date.now(), updatedAt:Date.now() });
+  await write('professionisti/' + S.uid, { nome:f.nome.trim().slice(0,60), piva:f.piva.trim(), tel:f.tel.trim().slice(0,20), descr:f.descr.trim().slice(0,300), categorie:f.categorie.slice(0,8), altro:f.altro.trim().slice(0,40), zone:f.zone.slice(0,20), raggio:Number(f.raggio) || 0, stato: same && ex.stato === 'attivo' ? 'attivo' : 'in_verifica', createdAt:(ex && ex.createdAt) || Date.now(), updatedAt:Date.now() });
   if (!(same && ex.stato === 'attivo')) notify('admin', 'admin', `Professionista da verificare: ${f.nome.trim()}`, 'a-pro');
+  else if (f.altro.trim() && f.altro.trim() !== ((ex && ex.altro) || '')) notify('admin', 'admin', `Mestiere da approvare: ${f.altro.trim()}`, 'a-pro');
   S.pf = null; await aggiungiRuolo('pro'); toast(same && ex.stato === 'attivo' ? 'Profilo aggiornato' : 'Profilo inviato: lo verifichiamo a breve'); go(S.role === 'cliente' ? 'pro-creato' : 'p-profilo');
 }
 function vPProfilo(){
@@ -1797,7 +1813,7 @@ function vPProfilo(){
   return `<div class="row"><h1>${esc(me.nome)}</h1>${proBadge(me)}</div>
   ${me.stato === 'in_verifica' ? '<div class="note n-sun">Stiamo verificando il profilo. Ti avvisiamo appena è attivo.</div>' : ''}
   <div class="kpis"><div class="kpi"><b>${lav.length}</b><span class="small" style="font-weight:700">Lavori presi</span></div><div class="kpi"><b>${rt.n ? num(rt.avg) : '—'}</b><span class="small" style="font-weight:700">Voto medio${rt.n ? ' (' + rt.n + ')' : ''}</span></div><div class="kpi"><b>${eur(netto)}</b><span class="small" style="font-weight:700">Valore dei lavori</span></div><div class="kpi"><b>${num(comm,0)}%</b><span class="small" style="font-weight:700">Commissione</span></div></div>
-  <div class="card"><h2>Servizi</h2><div class="chips" style="gap:6px">${(me.categorie || []).map(k => `<span class="tag">${esc(svcL(k))}</span>`).join('')}</div></div>
+  <div class="card"><h2>Servizi</h2><div class="chips" style="gap:6px">${(me.categorie || []).map(k => `<span class="tag">${esc(svcL(k))}</span>`).join('')}${me.altro ? `<span class="tag">${esc(me.altro)}: da approvare</span>` : ''}</div></div>
   <div class="card"><h2>Zone</h2><div class="chips" style="gap:6px">${(me.zone || []).map(z => `<span class="tag">${esc(z)}</span>`).join('')}</div><span class="small muted">${me.raggio ? 'Anche fino a ' + me.raggio + ' km intorno' : 'Solo i comuni scelti'}</span></div>
   <div class="card"><div class="kv"><span>Partita IVA</span><span>${esc(me.piva)}</span></div>${me.tel ? `<div class="kv"><span>Telefono</span><span>${esc(me.tel)}</span></div>` : ''}${me.descr ? `<span class="small">${esc(me.descr)}</span>` : ''}</div>
   <button type="button" class="btn btn-secondary" data-act="pfedit">Modifica il profilo</button>`;
@@ -2902,7 +2918,7 @@ function azioniBox(p){
     <button type="button" class="btn btn-primary btn-main" data-act="soon" data-v="apertura">Apri con il telefono</button>${andareBtn(struttura(p.sid), true)}
     <p class="small muted centro">La serranda qui sopra è una simulazione. Si aprirà davvero quando la struttura monta una serratura collegata.</p>`}</div>`;
 }
-const VIEWS = { 'g-sop':vSop, doc:vDoc, documenti:vDocumenti, recesso:vRecesso, legale:vLegale, aiuto:vAiuto, entra:vEntra, account:vAccount, 'diventa-pro':vDiventaPro, 'pro-creato':vProCreato, ai:vAI, agg:vAgg, home:vHome, triage:vTriage, stima:vStima, piano:vPiano, box:vBox, contratto:vContratto, pagamento:vPagamento, chiave:vChiave, miei:vMiei, servizi:vServizi, 'chiedi-pro':vChiediPro, 'g-oggi':vGOggi, 'g-box':vGBox, 'g-pren':vGPren, 'p-rich':vPRich, 'p-lavori':vPLavori, notifiche:vNotifiche, gestione:vGestione, segnala:vSegnala, 'g-ticket':vGTicket, 'g-new':vGNew, 'g-posizione':vPosizione, chat:vChat, thread:vThread, 'p-iscrizione':vPIscr, 'p-profilo':vPProfilo, 'g-report':vGReport, ar:vAR, inv:vInv, etichette:vEtichette, fatture:vFatture, successione:vSucc, 'g-sim':vGSim, casa:vCasa, vendi:vVendi, apri:vApri, progetto:vProgetto, pdoc:vPdoc, };
+const VIEWS = { 'g-sop':vSop, doc:vDoc, documenti:vDocumenti, recesso:vRecesso, legale:vLegale, aiuto:vAiuto, entra:vEntra, account:vAccount, 'diventa-pro':vDiventaPro, 'pro-creato':vProCreato, ai:vAI, agg:vAgg, home:vHome, triage:vTriage, stima:vStima, piano:vPiano, box:vBox, contratto:vContratto, pagamento:vPagamento, chiave:vChiave, miei:vMiei, servizi:vServizi, assicurazioni:vAssicura, 'chiedi-pro':vChiediPro, 'g-oggi':vGOggi, 'g-box':vGBox, 'g-pren':vGPren, 'p-rich':vPRich, 'p-lavori':vPLavori, notifiche:vNotifiche, gestione:vGestione, segnala:vSegnala, 'g-ticket':vGTicket, 'g-new':vGNew, 'g-posizione':vPosizione, chat:vChat, thread:vThread, 'p-iscrizione':vPIscr, 'p-profilo':vPProfilo, 'g-report':vGReport, ar:vAR, inv:vInv, etichette:vEtichette, fatture:vFatture, successione:vSucc, 'g-sim':vGSim, casa:vCasa, vendi:vVendi, apri:vApri, progetto:vProgetto, pdoc:vPdoc, };
 function render(){
   const f = document.activeElement && document.activeElement.id; const val = f && document.activeElement.value; const pos = f && document.activeElement.selectionStart;
   const _avv = (S.dbDown ? '<div class="note n-alert">I dati condivisi non sono disponibili in questa vista: il percorso si vede, ma prenotazioni e richieste non vengono salvate.</div>' : '') + (S.blocco ? '' : imProposta()), _v = S.blocco ? vBlocco() : (VIEWS[S.view] || vEntra)(); $view.innerHTML = conAvviso(_avv, _v);
@@ -3644,6 +3660,7 @@ document.addEventListener('click', async (ev) => {
       case 'quigps': quiGps(); break;
       case 'trova': await trovaPunto(v); break;
       case 'possalva': { const p = S.pos; if (!haPos(p)) break; await write('strutture/' + p.sid, { lat:p.lat, lng:p.lng, indirizzo:String(p.indirizzo || '').trim().slice(0,120) }, true); S.pos = null; toast('Posizione salvata'); go('g-box'); break; }
+      case 'chiediass': if (S.rp) S.rp.cat = 'assicurazioni'; else { vChiediPro(); S.rp.cat = 'assicurazioni'; } go('chiedi-pro'); break;
       case 'rpinvia': { const R = S.rp; if (!R) break; const z = R.zona.trim(), d = R.descr.trim(); R.err = !R.cat ? 'Scegli il professionista.' : z.length < 2 ? 'Scrivi la città.' : d.length < 5 ? 'Descrivi in breve il lavoro.' : ''; if (R.err) { render(); break; }
         el.disabled = true; try { await richiediPro(R.cat, z, d, { quando:R.quando.trim() }); } catch (e) { el.disabled = false; throw e; } S.rp = null; toast('Richiesta inviata'); go('servizi'); break; }
       case 'galleria': document.getElementById('photoInput').click(); break;
@@ -3800,7 +3817,7 @@ document.addEventListener('click', async (ev) => {
       case 'big': S.big = !S.big; lsSet('big', S.big ? '1' : '0'); render(); break;
       case 'qmsg': await sendMsg(v); break;
       case 'proall': S.proAll = !S.proAll; render(); break;
-      case 'pfcat': { const a2 = S.pf.categorie; const i = a2.indexOf(v); i >= 0 ? a2.splice(i,1) : a2.push(v); render(); break; }
+      case 'pfcat': { const a2 = S.pf.categorie; const i = a2.indexOf(v); if (i < 0 && a2.length >= 8) { toast('Puoi scegliere fino a 8 mestieri.'); break; } i >= 0 ? a2.splice(i,1) : a2.push(v); render(); break; }
       case 'pfzona': { const a2 = S.pf.zone; const i = a2.indexOf(v); i >= 0 ? a2.splice(i,1) : a2.push(v); render(); break; }
       case 'pfzadd': { const z = String(S.pf.nuovaZona || '').trim().slice(0,40); if (!z) { toast('Scrivi il nome del comune.'); break; } if (!S.pf.zone.some(x => normZ(x) === normZ(z))) S.pf.zone.push(z); S.pf.nuovaZona = ''; render(); break; }
       case 'pfstep': { const n = Number(v); if (n > S.pf.step) { const er = pfValid(n); if (er) { toast(er); break; } } S.pf.step = n; render(); window.scrollTo(0,0); break; }
@@ -3890,7 +3907,7 @@ const nomeAssistente = () => String((S.assist && S.assist.nome) || 'Assistente')
 /* Ogni passo: testo, schermata, elemento da evidenziare. Le guide sono la fonte sia dei percorsi sia delle risposte dell'AI. */
 const GUIDE = {
   cliente:[
-    { k:'chiedipro', t:'Chiedere un professionista', w:'elettricist idraulic imbianchin murator falegnam fabbr professionist preventiv artigian caldai', p:[['Apri Servizi e tocca “Chiedi un professionista”.','servizi','[data-act="go"][data-v="chiedi-pro"]'],['Scegli il mestiere, scrivi città e lavoro, poi invia. I preventivi arrivano in Servizi.','chiedi-pro','#rp-cat']] },
+    { k:'chiedipro', t:'Chiedere un professionista', w:'elettricist idraulic imbianchin murator edil piastrell cartongess serrament serrand falegnam fabbr sicurezz vigilan blindat assicura professionist preventiv artigian caldai', p:[['Apri Servizi e tocca “Chiedi un professionista”.','servizi','[data-act="go"][data-v="chiedi-pro"]'],['Scegli il mestiere, scrivi città e lavoro, poi invia. I preventivi arrivano in Servizi.','chiedi-pro','#rp-cat']] },
     { k:'mappa', t:'Vedere le strutture sulla mappa', w:'mappa distanz vicin lontan indicazion strada dove', p:[['Dalla scelta del box indica da dove calcolare le distanze: una città, un indirizzo o la tua posizione.','box','#qui-t'],['Tocca Mappa e poi un prezzo per vedere la struttura.','box','[data-act="boxvista"][data-v="mappa"]']] },
     { k:'prenota', t:'Trovare e prenotare un box', w:'box spazio prenot affitt deposit trasloc svuot magazzin', p:[['Racconta cosa ti serve: tocca “Parla con l’assistente” e rispondi alle domande.','home','[data-act="go"][data-v="triage"]'],['Rispondi in chat. Quando ha capito, tocca il pulsante per passare alla stima.','triage','[data-act="go"][data-v="stima"]'],['Aggiungi le tue cose: fotografa una stanza oppure scegli gli oggetti dall’elenco.','stima','[data-act="photo"]'],['Quando l’elenco è completo, vai a vedere come sta tutto nel box.','stima','[data-act="go"][data-v="piano"]'],['Controlla la disposizione, aggiungi se vuoi i servizi e cerca i box.','piano','[data-act="go"][data-v="box"]'],['Confronta prezzo e distanza e scegli il box.','box','[data-act="pick"]'],['Leggi il riepilogo, accetta le condizioni e continua.','contratto','[data-act="accept"]'],['Conferma la prenotazione: il canone si paga direttamente al gestore.','pagamento','[data-act="pay"]']] },
     { k:'codice', t:'Aprire il box e dare un accesso temporaneo', w:'codice aprire apertura chiave cancello accesso entrare', p:[['Apri “I miei box”: trovi il codice di accesso di ogni box attivo.','miei',''],['Per far entrare qualcuno solo per oggi crea un codice temporaneo.','miei','[data-act="temp"]']] },

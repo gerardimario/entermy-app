@@ -1,8 +1,8 @@
 {
-  "versionCode": 18,
-  "versione": "0.18",
+  "versionCode": 19,
+  "versione": "0.19",
   "apk": "EnterMy-Admin.dat",
   "cifrato": true,
-  "sha256": "d124cc7ccecef33f3854024b52e69900c9c6c56dfd948d343ff30ffb299ea6e9",
-  "note": "Nuova grafica: uno storage in 3D da toccare. Cancello, serrande che si alzano con il dito, lucchetto, camion e la struttura vista dall’alto."
+  "sha256": "5a6aa2b8131ce807108481af51e89785c16fc3470509d1a481bbb52a9e946c2c",
+  "note": "Tanti mestieri nuovi divisi per bisogno, sicurezza compresa. Se il tuo non c’è, lo scrivi tu. Nuova pagina sulle assicurazioni, in preparazione. Da Persone approvi i mestieri proposti dai professionisti."
 }
