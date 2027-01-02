@@ -34,7 +34,7 @@ window.DEMO = (() => {
 </script>
 <script>
 window.__noPhone = true;
-window.__APP = 'pubblica'; window.__WEB = '0.19';
+window.__APP = 'pubblica'; window.__WEB = '0.20';
 /* ---------- collegamento alle AI: Claude (Anthropic) e Gemini (Google) ---------- */
 window.EnterMyAI = (() => {
   const P = {
@@ -1549,12 +1549,12 @@ function vChiediPro(){
 }
 /* Assicurazioni: servizio in preparazione. Quando parte, il link va al posto della nota gialla. */
 function vAssicura(){
-  return `${back('servizi')}${banda('Faremo anche le assicurazioni','sicuro','#FFD263')}
-  <p>Stiamo preparando un servizio per trovare la copertura adatta partendo da EnterMy.</p>
+  return `${back('servizi')}${banda('Con le migliori compagnie assicurative','sicuro','#FFD263')}
+  <p>Per le assicurazioni ci appoggeremo alle migliori compagnie, per proteggere ogni tua esigenza.</p>
   <div class="card"><b>Per chi deposita</b><span class="small muted">Mobili, scatoloni e ricordi: una copertura per quello che lasci nel box.</span></div>
   <div class="card"><b>Per chi ha uno spazio</b><span class="small muted">Il locale e la responsabilità verso i clienti che lo usano.</span></div>
   <div class="card"><b>Per chi lavora</b><span class="small muted">I danni che possono capitare durante un trasloco o un lavoro in casa.</span></div>
-  <div class="note n-sun"><b>Servizio in preparazione.</b> Oggi EnterMy non vende e non propone polizze. Quando partirà, le coperture saranno di compagnie e intermediari autorizzati.</div>
+  <div class="note n-sun"><b>Servizio in preparazione.</b> Le polizze saranno delle compagnie assicurative, non di EnterMy.</div>
   ${SERVIZI.assicurazioni ? '<button type="button" class="btn btn-secondary" data-act="chiediass">Chiedi a un agente o broker iscritto</button>' : ''}`;
 }
 function vServizi(){
@@ -1571,7 +1571,7 @@ function vServizi(){
     else if (r.stato === 'pagato') { const q = prev[r.scelto] || {}; body = `<span class="small muted">Lavoro concluso con ${esc(q.nome||'')}${r.voto?` · voto ${r.voto} su 5`:''}.</span>`; }
     return `<div class="card"><div class="row"><b>${esc(r.categoria === 'pacchetto' ? r.pacchettoNome : svcL(r.categoria))}</b>${rBadge(r)}</div><span class="small muted">${esc(r.zona||'')}${r.volume ? ' · ' + num(r.volume) + ' m³' : ''}${r.quando?' · '+esc(r.quando):''}</span>${body}</div>`;
   }).join('') : `<div class="empty">${fig3('lavoro','grande')}<b>Nessun servizio richiesto</b><span class="small muted">Elettricista, idraulico, trasloco, pulizia: chiedi un preventivo, anche senza prenotare un box.</span><button type="button" class="btn btn-secondary" data-act="go" data-v="piano">Apri il piano</button></div>`}
-  <button type="button" class="card" data-act="go" data-v="assicurazioni" style="border:0;text-align:left"><b>Assicurazioni</b><span class="small muted">In preparazione: coperture per chi deposita, chi ha uno spazio e chi lavora.</span></button>
+  <button type="button" class="card" data-act="go" data-v="assicurazioni" style="border:0;text-align:left"><b>Assicurazioni</b><span class="small muted">Ci appoggeremo alle migliori compagnie. In preparazione.</span></button>
   <button type="button" class="card" data-act="go" data-v="successione" style="border:0;text-align:left"><b>Pratiche di successione</b><span class="small muted">Cosa serve, entro quando, e chi può seguirle per te.</span></button>
   <button type="button" class="card" data-act="casa" style="border:0;text-align:left"><b>Nuova casa, ufficio o garage</b><span class="small muted">Annunci, visite, avvocati e notai per il contratto.</span></button>
   <p class="small muted">I pagamenti sono diretti tra te e il professionista.</p><div class="card">${presto('protetto','Pagamento protetto','I soldi arrivano al professionista solo quando confermi il lavoro')}</div>`;

@@ -1,7 +1,7 @@
 {
-  "versionCode": 19,
-  "versione": "0.19",
+  "versionCode": 20,
+  "versione": "0.20",
   "apk": "EnterMy.apk",
-  "sha256": "4936ca92da0b7527367af4903c80977acbe1afba240d97ac14b28dd046b38abb",
-  "note": "Tanti mestieri nuovi divisi per bisogno, sicurezza compresa. Se il tuo non c’è, lo scrivi tu. Nuova pagina sulle assicurazioni, in preparazione."
+  "sha256": "d7d25b77e990b60ceff94faf9ab3936e0ea8ff43612fb8b6319d1ec010f59343",
+  "note": "La pagina sulle assicurazioni spiega che ci appoggeremo alle migliori compagnie."
 }
