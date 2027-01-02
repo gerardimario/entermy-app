@@ -1,7 +1,7 @@
 {
-  "versionCode": 20,
-  "versione": "0.20",
+  "versionCode": 21,
+  "versione": "0.21",
   "apk": "EnterMy.apk",
-  "sha256": "d7d25b77e990b60ceff94faf9ab3936e0ea8ff43612fb8b6319d1ec010f59343",
-  "note": "La pagina sulle assicurazioni spiega che ci appoggeremo alle migliori compagnie."
+  "sha256": "a76c5259dc5dbdfcfdf125df41b03efc9ac9e8544de5a05b62cf8c76346e31b2",
+  "note": "Quando torni indietro da una serranda la vista si riapre da fuori e puoi scorrere le altre. Testo delle assicurazioni aggiornato."
 }

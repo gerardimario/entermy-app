@@ -1,8 +1,8 @@
 {
-  "versionCode": 20,
-  "versione": "0.20",
+  "versionCode": 21,
+  "versione": "0.21",
   "apk": "EnterMy-Admin.dat",
   "cifrato": true,
-  "sha256": "0c3034e78c0c8e861fc0b14c3805d563050b5830e338332455b300780ad09d31",
-  "note": "La pagina sulle assicurazioni spiega che ci appoggeremo alle migliori compagnie."
+  "sha256": "772ff5256317171a1c5c25d75c9a168ac2b74b60b755a61088c936c6d9b38b24",
+  "note": "Quando torni indietro da una serranda la vista si riapre da fuori e puoi scorrere le altre. Testo delle assicurazioni aggiornato."
 }
